@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Tienda Admin</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside th:replace="fragments/layout :: sidebar"></aside>
+
+        <main class="content">
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">Resumen general</span>
+                    <h1>Dashboard</h1>
+                </div>
+                <a class="primary-button small" th:href="@{/productos/nuevo}">Agregar producto</a>
+            </header>
+
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <span>Productos activos</span>
+                    <strong th:text="${productosActivos}">0</strong>
+                </article>
+                <article class="stat-card warn">
+                    <span>Alertas de stock</span>
+                    <strong th:text="${stockBajo}">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span>Unidades disponibles</span>
+                    <strong th:text="${unidades}">0</strong>
+                </article>
+                <article class="stat-card">
+                    <span>Total vendido</span>
+                    <strong th:text="${'$ ' + totalVendido}">$ 0</strong>
+                </article>
+                <article class="stat-card">
+                    <span>Total comprado</span>
+                    <strong th:text="${'$ ' + totalComprado}">$ 0</strong>
+                </article>
+            </section>
+
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>Inventario disponible</h2>
+                        <p>Productos activos y estado actual del stock.</p>
+                    </div>
+                    <div class="button-row">
+                        <a class="secondary-button" th:href="@{/ventas}">Registrar venta</a>
+                        <a class="secondary-button" th:href="@{/compras}">Registrar compra</a>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Categoria</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="producto : ${productos}">
+                                <td th:text="${producto.nombre}">Producto</td>
+                                <td th:text="${producto.categoria}">Categoria</td>
+                                <td th:text="${'$ ' + producto.precio}">$ 0</td>
+                                <td th:text="${producto.stock}">0</td>
+                                <td>
+                                    <span class="badge danger" th:if="${producto.stock <= producto.stockMinimo}">Stock bajo</span>
+                                    <span class="badge ok" th:unless="${producto.stock <= producto.stockMinimo}">Disponible</span>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(productos)}">
+                                <td colspan="5" class="empty">Aun no hay productos registrados.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

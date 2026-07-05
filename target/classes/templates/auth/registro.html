@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | Tienda Admin</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="auth-page">
+    <main class="auth-shell">
+        <form th:action="@{/guardar-registro}" th:object="${admin}" method="post" class="auth-card narrow">
+            <h2>Nuevo administrador</h2>
+            <p class="muted">Crea una cuenta para gestionar el negocio.</p>
+
+            <label>
+                Nombre
+                <input type="text" th:field="*{nombre}" placeholder="Nombre completo" required>
+                <span class="field-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+            </label>
+
+            <label>
+                Correo
+                <input type="email" th:field="*{email}" placeholder="correo@tienda.com" required>
+                <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+            </label>
+
+            <label>
+                Clave
+                <input type="password" th:field="*{password}" placeholder="Minimo 6 caracteres" required>
+                <span class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+            </label>
+
+            <button class="primary-button" type="submit">Crear cuenta</button>
+            <a class="text-link" th:href="@{/login}">Volver al login</a>
+        </form>
+    </main>
+</body>
+</html>

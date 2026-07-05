@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos | Tienda Admin</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside th:replace="fragments/layout :: sidebar"></aside>
+
+        <main class="content">
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">Inventario</span>
+                    <h1>Productos</h1>
+                </div>
+                <a class="primary-button small" th:href="@{/productos/nuevo}">Agregar producto</a>
+            </header>
+
+            <div th:if="${exito}" class="alert success" th:text="${exito}"></div>
+
+            <section class="panel">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Categoria</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Minimo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="producto : ${productos}">
+                                <td>
+                                    <strong th:text="${producto.nombre}">Producto</strong>
+                                </td>
+                                <td th:text="${producto.categoria}">Categoria</td>
+                                <td th:text="${'$ ' + producto.precio}">$ 0</td>
+                                <td>
+                                    <span class="stock-pill" th:classappend="${producto.stock <= producto.stockMinimo} ? 'low'" th:text="${producto.stock}">0</span>
+                                </td>
+                                <td th:text="${producto.stockMinimo}">0</td>
+                                <td class="actions">
+                                    <a class="secondary-button compact" th:href="@{/productos/{id}/editar(id=${producto.id})}">Editar</a>
+                                    <form th:action="@{/productos/{id}/eliminar(id=${producto.id})}" method="post">
+                                        <button class="danger-button compact" type="submit">Eliminar</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(productos)}">
+                                <td colspan="6" class="empty">Aun no hay productos registrados.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

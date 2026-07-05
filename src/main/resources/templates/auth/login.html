@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesion | Tienda Admin</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="auth-page">
+    <main class="auth-shell">
+        <section class="auth-panel">
+            <div class="auth-copy">
+                <span class="eyebrow">Sistema de tienda</span>
+                <h1>Administra inventario, stock y ventas desde un solo lugar.</h1>
+                <p>Panel privado para registrar productos, controlar existencias y revisar movimientos del negocio.</p>
+            </div>
+
+            <form th:action="@{/login}" method="post" class="auth-card">
+                <h2>Iniciar sesion</h2>
+                <p class="muted">Ingresa con tu cuenta administradora.</p>
+
+                <div th:if="${param.error}" class="alert error">Correo o clave incorrectos.</div>
+                <div th:if="${param.logout}" class="alert success">Sesion cerrada correctamente.</div>
+                <div th:if="${exito}" class="alert success" th:text="${exito}"></div>
+
+                <label>
+                    Correo
+                    <input type="email" name="email" placeholder="admin@tienda.com" required>
+                </label>
+
+                <label>
+                    Clave
+                    <input type="password" name="password" placeholder="Tu clave" required>
+                </label>
+
+                <button class="primary-button" type="submit">Entrar al panel</button>
+                <a class="text-link" th:href="@{/registro}">Crear nuevo administrador</a>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside th:fragment="sidebar" class="sidebar">
+    <div class="brand">
+        <span class="brand-mark">T</span>
+        <div>
+            <strong>Tienda Admin</strong>
+            <small>Panel de gestion</small>
+        </div>
+    </div>
+
+    <nav class="nav">
+        <a th:href="@{/}" th:classappend="${active == 'dashboard'} ? 'active'">Dashboard</a>
+        <a th:href="@{/productos}" th:classappend="${active == 'productos'} ? 'active'">Productos</a>
+        <a th:href="@{/ventas}" th:classappend="${active == 'ventas'} ? 'active'">Ventas</a>
+        <a th:href="@{/compras}" th:classappend="${active == 'compras'} ? 'active'">Compras</a>
+    </nav>
+
+    <form th:action="@{/logout}" method="post" class="logout-form">
+        <button class="ghost-button" type="submit">Cerrar sesion</button>
+    </form>
+</aside>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo} + ' | Tienda Admin'">Producto | Tienda Admin</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside th:replace="fragments/layout :: sidebar"></aside>
+
+        <main class="content">
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">Inventario</span>
+                    <h1 th:text="${titulo}">Producto</h1>
+                </div>
+                <a class="secondary-button" th:href="@{/productos}">Volver</a>
+            </header>
+
+            <section class="form-panel">
+                <form th:action="@{/productos/guardar}" th:object="${producto}" method="post" class="data-form">
+                    <input type="hidden" th:field="*{id}">
+                    <input type="hidden" th:field="*{activo}">
+
+                    <div class="form-grid">
+                        <label>
+                            Nombre del producto
+                            <input type="text" th:field="*{nombre}" placeholder="Ej. Camiseta basica" required>
+                            <span class="field-error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+                        </label>
+
+                        <label>
+                            Categoria
+                            <input type="text" th:field="*{categoria}" placeholder="Ej. Ropa">
+                        </label>
+
+                        <label>
+                            Precio
+                            <input type="number" th:field="*{precio}" step="0.01" min="0" placeholder="0.00" required>
+                            <span class="field-error" th:if="${#fields.hasErrors('precio')}" th:errors="*{precio}"></span>
+                        </label>
+
+                        <label>
+                            Stock actual
+                            <input type="number" th:field="*{stock}" min="0" required>
+                            <span class="field-error" th:if="${#fields.hasErrors('stock')}" th:errors="*{stock}"></span>
+                        </label>
+
+                        <label>
+                            Stock minimo
+                            <input type="number" th:field="*{stockMinimo}" min="0" required>
+                            <span class="field-error" th:if="${#fields.hasErrors('stockMinimo')}" th:errors="*{stockMinimo}"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="primary-button" type="submit">Guardar producto</button>
+                        <a class="text-link" th:href="@{/productos}">Cancelar</a>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

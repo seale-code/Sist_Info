@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ventas | Tienda Admin</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside th:replace="fragments/layout :: sidebar"></aside>
+
+        <main class="content">
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">Movimientos</span>
+                    <h1>Ventas</h1>
+                </div>
+            </header>
+
+            <div th:if="${exito}" class="alert success" th:text="${exito}"></div>
+            <div th:if="${error}" class="alert error" th:text="${error}"></div>
+
+            <section class="form-panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>Registrar venta</h2>
+                        <p>Al guardar, el sistema descuenta automaticamente el stock.</p>
+                    </div>
+                </div>
+
+                <form th:action="@{/ventas/registrar}" method="post" class="data-form inline">
+                    <label>
+                        Producto
+                        <select name="productoId" required>
+                            <option value="">Selecciona un producto</option>
+                            <option th:each="producto : ${productos}"
+                                    th:value="${producto.id}"
+                                    th:text="${producto.nombre + ' - Stock: ' + producto.stock}">
+                                Producto
+                            </option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Cantidad
+                        <input type="number" name="cantidad" min="1" value="1" required>
+                    </label>
+
+                    <button class="primary-button" type="submit">Registrar venta</button>
+                </form>
+            </section>
+
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <h2>Historial</h2>
+                        <p>Ventas registradas en el sistema.</p>
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="venta : ${ventas}">
+                                <td th:text="${venta.fecha}">Fecha</td>
+                                <td th:text="${venta.producto.nombre}">Producto</td>
+                                <td th:text="${venta.cantidad}">0</td>
+                                <td th:text="${'$ ' + venta.total}">$ 0</td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(ventas)}">
+                                <td colspan="4" class="empty">Aun no hay ventas registradas.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
