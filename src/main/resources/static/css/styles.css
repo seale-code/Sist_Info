@@ -818,20 +818,15 @@ tbody tr:hover {
     }
 }
 
-/* ============================= */
-/* MEJORA VISUAL DEL DASHBOARD */
-/* ============================= */
 
 body {
     background: #f3f6fb;
 }
 
-/* Estructura principal */
 .app-shell {
     background: #f3f6fb;
 }
 
-/* Sidebar más moderno */
 .sidebar {
     background: linear-gradient(180deg, #111827 0%, #0f172a 100%);
     box-shadow: 10px 0 35px rgba(15, 23, 42, 0.18);
@@ -859,7 +854,6 @@ body {
     color: #cbd5e1;
 }
 
-/* Menú lateral */
 .nav {
     gap: 10px;
 }
@@ -900,12 +894,10 @@ body {
     transform: translateY(-2px);
 }
 
-/* Contenido */
 .content {
     padding: 40px;
 }
 
-/* Encabezado */
 .topbar {
     margin-bottom: 30px;
 }
@@ -922,7 +914,6 @@ body {
     color: #0f172a;
 }
 
-/* Botones principales */
 .primary-button {
     min-height: 52px;
     padding: 0 24px;
@@ -952,7 +943,6 @@ body {
     transform: translateY(-2px);
 }
 
-/* Tarjetas estadísticas */
 .stats-grid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 20px;
@@ -1003,7 +993,6 @@ body {
     color: #f59e0b;
 }
 
-/* Panel principal */
 .panel {
     padding: 30px;
     border-radius: 22px;
@@ -1027,7 +1016,6 @@ body {
     font-size: 16px;
 }
 
-/* Tabla */
 .table-wrap {
     border-radius: 18px;
     overflow: hidden;
@@ -1060,14 +1048,12 @@ tbody tr:hover {
     background: #f0fdfa;
 }
 
-/* Mensaje vacío */
 .empty {
     padding: 44px 20px;
     color: #64748b;
     font-size: 16px;
 }
 
-/* Badges */
 .badge,
 .stock-pill {
     border-radius: 999px;
@@ -1090,7 +1076,6 @@ tbody tr:hover {
     background: #dbeafe;
 }
 
-/* Mejor separación de acciones */
 .actions {
     gap: 10px;
 }
@@ -1099,7 +1084,6 @@ tbody tr:hover {
     gap: 12px;
 }
 
-/* Responsivo */
 @media (max-width: 1200px) {
     .stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
